@@ -111,7 +111,7 @@ proxy-groups:
   - {name: Telegram, <<: *S1, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Telegram.svg"}
   - {name: GitHub, <<: *S1, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/GitHub.svg"}
   - {name: AI, <<: *S1, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/ChatGPT.svg"}
-  - {name: Google, <<: *S1, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Google_Search.svg"}
+  - {name: Google, <<: *S1, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Google.svg"}
   - {name: Apple, <<: *S1, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Apple.svg"}
   - {name: Microsoft, <<: *S1, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Microsoft.svg"}
   - {name: OneDrive, <<: *S1, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/OneDrive.svg"}
