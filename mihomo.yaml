@@ -1,7 +1,7 @@
 rule-anchor:
   # 节点选择
-  G1: &G1 {type: select, proxies: ["👆 手动切换", DIRECT, "🇭🇰 香港节点", "🇨🇳 台湾节点", "🇸🇬 狮城节点", "🇯🇵 日本节点", "🇰🇷 韩国节点", "🇺🇸 美国节点", "🇪🇺 欧洲节点", "🌐 冷门节点"]}
-  S1: &S1 {type: select, proxies: ["🚀 节点选择", "👆 手动切换", DIRECT, "🇭🇰 香港节点", "🇨🇳 台湾节点", "🇸🇬 狮城节点", "🇯🇵 日本节点", "🇰🇷 韩国节点", "🇺🇸 美国节点", "🇪🇺 欧洲节点", "🌐 冷门节点"]}
+  G1: &G1 {type: select, proxies: [手动切换, DIRECT, 香港节点, 台湾节点, 狮城节点, 日本节点, 韩国节点, 美国节点, 欧洲节点, 冷门节点]}
+  S1: &S1 {type: select, proxies: [节点选择, 手动切换, DIRECT, 香港节点, 台湾节点, 狮城节点, 日本节点, 韩国节点, 美国节点, 欧洲节点, 冷门节点]}
   # 节点筛选
   HK: &HK "(?=.*(港|HK|(?i)Hong))^((?!(台|日|韩|新|深|美)).)*$"
   TW: &TW "(?=.*(台|TW|(?i)Taiwan))^((?!(港|韩|新|美)).)*$"
@@ -87,11 +87,11 @@ dns:
       - https://dns.alidns.com/dns-query#disable-qtype-65=true
       - https://doh.pub/dns-query#disable-qtype-65=true
     "rule-set:fakeipfilter_!cn":
-      - "https://8.8.8.8/dns-query#🚀 节点选择&disable-qtype-65=true"
+      - https://8.8.8.8/dns-query#节点选择&disable-qtype-65=true
   nameserver:
-    - "https://8.8.8.8/dns-query#🚀 节点选择&ecs=223.5.5.0/24"
+    - https://8.8.8.8/dns-query#节点选择&ecs=223.5.5.0/24
   fallback:
-    - "https://8.8.8.8/dns-query#🚀 节点选择"
+    - https://8.8.8.8/dns-query#节点选择
   fallback-filter:
     geoip: true
     geoip-code: CN
@@ -106,60 +106,60 @@ dns:
     - rule-set:steamcn_domain
 
 proxy-groups:
-  - {name: "🚀 节点选择", <<: *G1}
-  - {name: "👆 手动切换", <<: *SD}
-  - {name: "✈️ Telegram", <<: *S1}
-  - {name: "🐙 GitHub", <<: *S1}
-  - {name: "🤖 AI", <<: *S1}
-  - {name: "🔍 Google", <<: *S1}
-  - {name: "🍎 Apple", <<: *S1}
-  - {name: "🪟 Microsoft", <<: *S1}
-  - {name: "☁️ OneDrive", <<: *S1}
-  - {name: "▶️ YouTube", <<: *S1}
-  - {name: "🎬 NETFLIX", <<: *S1}
-  - {name: "🎮 Steam", <<: *S1}
-  - {name: "💳 Wallet", <<: *S1}
-  - {name: "🐟 漏网之鱼", <<: *S1}
-  - {name: "🇭🇰 香港节点", <<: *SD, filter: *HK}
-  - {name: "🇨🇳 台湾节点", <<: *SD, filter: *TW}
-  - {name: "🇸🇬 狮城节点", <<: *SD, filter: *SG}
-  - {name: "🇯🇵 日本节点", <<: *SD, filter: *JP}
-  - {name: "🇰🇷 韩国节点", <<: *SD, filter: *KR}
-  - {name: "🇺🇸 美国节点", <<: *SD, filter: *US}
-  - {name: "🇪🇺 欧洲节点", <<: *SD, filter: *EU}
-  - {name: "🌐 冷门节点", <<: *SD, exclude-filter: *OT}
+  - {name: 节点选择, <<: *G1, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Proxy.svg"}
+  - {name: 手动切换, <<: *SD, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Server.svg"}
+  - {name: Telegram, <<: *S1, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Telegram.svg"}
+  - {name: GitHub, <<: *S1, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/GitHub.svg"}
+  - {name: AI, <<: *S1, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/ChatGPT.svg"}
+  - {name: Google, <<: *S1, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Google_Search.svg"}
+  - {name: Apple, <<: *S1, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Apple.svg"}
+  - {name: Microsoft, <<: *S1, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Microsoft.svg"}
+  - {name: OneDrive, <<: *S1, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/OneDrive.svg"}
+  - {name: YouTube, <<: *S1, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/YouTube.svg"}
+  - {name: NETFLIX, <<: *S1, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Netflix.svg"}
+  - {name: Steam, <<: *S1, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Steam.svg"}
+  - {name: Wallet, <<: *S1, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Cryptocurrency.svg"}
+  - {name: 漏网之鱼, <<: *S1, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Final.svg"}
+  - {name: 香港节点, <<: *SD, filter: *HK, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/flag/Hong_Kong.svg"}
+  - {name: 台湾节点, <<: *SD, filter: *TW, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/flag/China.svg"}
+  - {name: 狮城节点, <<: *SD, filter: *SG, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/flag/Singapore.svg"}
+  - {name: 日本节点, <<: *SD, filter: *JP, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/flag/Japan.svg"}
+  - {name: 韩国节点, <<: *SD, filter: *KR, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/flag/South_Korea.svg"}
+  - {name: 美国节点, <<: *SD, filter: *US, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/flag/United_States.svg"}
+  - {name: 欧洲节点, <<: *SD, filter: *EU, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/flag/European_Union.svg"}
+  - {name: 冷门节点, <<: *SD, exclude-filter: *OT, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Global.svg"}
 
 rules:
   - AND,((RULE-SET,cn!_domain),(DST-PORT,443),(NETWORK,UDP)),REJECT
-  - RULE-SET,my-proxy,🚀 节点选择
+  - RULE-SET,my-proxy,节点选择
   - RULE-SET,my-direct,DIRECT
   - RULE-SET,my_direct_ip,DIRECT,no-resolve
   - RULE-SET,private_ip,DIRECT,no-resolve
   - RULE-SET,private_domain,DIRECT
-  - RULE-SET,ai_domain,🤖 AI
-  - RULE-SET,youtube_domain,▶️ YouTube
-  - RULE-SET,google_domain,🔍 Google
-  - RULE-SET,github_domain,🐙 GitHub
-  - RULE-SET,onedrive_domain,☁️ OneDrive
+  - RULE-SET,ai_domain,AI
+  - RULE-SET,youtube_domain,YouTube
+  - RULE-SET,google_domain,Google
+  - RULE-SET,github_domain,GitHub
+  - RULE-SET,onedrive_domain,OneDrive
   - RULE-SET,microsoftcn_domain,DIRECT
-  - RULE-SET,microsoft_domain,🪟 Microsoft
+  - RULE-SET,microsoft_domain,Microsoft
   - RULE-SET,applecn_domain,DIRECT
-  - RULE-SET,apple_domain,🍎 Apple
-  - RULE-SET,telegram_domain,✈️ Telegram
-  - RULE-SET,netflix_domain,🎬 NETFLIX
-  - RULE-SET,paypal_domain,💳 Wallet
-  - RULE-SET,binance_domain,💳 Wallet
-  - RULE-SET,okx_domain,💳 Wallet
-  - RULE-SET,usd_domain,💳 Wallet
+  - RULE-SET,apple_domain,Apple
+  - RULE-SET,telegram_domain,Telegram
+  - RULE-SET,netflix_domain,NETFLIX
+  - RULE-SET,paypal_domain,Wallet
+  - RULE-SET,binance_domain,Wallet
+  - RULE-SET,okx_domain,Wallet
+  - RULE-SET,usd_domain,Wallet
   - RULE-SET,steamcn_domain,DIRECT
-  - RULE-SET,steam_domain,🎮 Steam
-  - RULE-SET,cn!_domain,🚀 节点选择
-  - RULE-SET,google_ip,🔍 Google
-  - RULE-SET,apple_ip,🍎 Apple
-  - RULE-SET,telegram_ip,✈️ Telegram
-  - RULE-SET,netflix_ip,🎬 NETFLIX
+  - RULE-SET,steam_domain,Steam
+  - RULE-SET,cn!_domain,节点选择
+  - RULE-SET,google_ip,Google
+  - RULE-SET,apple_ip,Apple
+  - RULE-SET,telegram_ip,Telegram
+  - RULE-SET,netflix_ip,NETFLIX
   - RULE-SET,cn_ip,DIRECT
-  - MATCH,🐟 漏网之鱼
+  - MATCH,漏网之鱼
 
 rule-providers:
   fakeipfilter_cn: {<<: *domain_text, url: "https://raw.githubusercontent.com/qichiyuhub/rule/refs/heads/main/rules/fakeipfilter-cn.list"}
