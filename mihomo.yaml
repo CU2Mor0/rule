@@ -1,14 +1,16 @@
 rule-anchor:
   # 节点选择
-  G1: &G1 {type: select, proxies: [手动切换, DIRECT, 香港节点, 台湾节点, 狮城节点, 日本节点, 韩国节点, 美国节点]}
-  S1: &S1 {type: select, proxies: [节点选择, 手动切换, DIRECT, 香港节点, 台湾节点, 狮城节点, 日本节点, 韩国节点, 美国节点]}
+  G1: &G1 {type: select, proxies: [手动切换, DIRECT, 香港节点, 台湾节点, 狮城节点, 日本节点, 韩国节点, 美国节点, 欧洲节点, 冷门节点]}
+  S1: &S1 {type: select, proxies: [节点选择, 手动切换, DIRECT, 香港节点, 台湾节点, 狮城节点, 日本节点, 韩国节点, 美国节点, 欧洲节点, 冷门节点]}
   # 节点筛选
   HK: &HK "(?=.*(港|HK|(?i)Hong))^((?!(台|日|韩|新|深|美)).)*$"
   TW: &TW "(?=.*(台|TW|(?i)Taiwan))^((?!(港|韩|新|美)).)*$"
-  SG: &SG "(?=.*(新加坡|坡|狮城|SG|Singapore))^((?!(港|台|日|韩|ZJ)).)*$"
+  SG: &SG "(?=.*(新加坡|(?<!吉隆)坡|狮城|SG|Singapore))^((?!(港|台|日|韩|ZJ)).)*$"
   JP: &JP "(?=.*(日|JP|(?i)Japan))^((?!(港|台|韩|新|美)).)*$"
   KR: &KR "(?=.*(韩|首尔|KR|(?i)Korea))^((?!(港|台|日|新|美)).)*$"
-  US: &US "(?=.*(美|US|(?i)States|America))^((?!(港|台|日|韩|新)).)*$"
+  US: &US "(?=.*(美|加拿大|(?<![A-Za-z])(US|CA)(?![A-Za-z])|(?i:States|America|Canada)))^((?!(港|台|日|韩|新)).)*$"
+  EU: &EU "(?=.*(德|英|法|西班牙|(?<![A-Za-z])(DE|UK|FR|ES)(?![A-Za-z])|(?i:Germany|Britain|England|France|Spain)))^((?!(港|台|日|韩|新|美)).)*$"
+  OT: &OT "港|台|新加坡|(?<!吉隆)坡|狮城|日|韩|首尔|美|加拿大|德|英|法|西班牙|剩余|流量|到期|官网|重置|套餐|建议|(?<![A-Za-z])(HK|TW|SG|JP|KR|US|CA|DE|UK|FR|ES)(?![A-Za-z])|(?i:Hong|Taiwan|Singapore|Japan|Korea|States|America|Canada|Germany|Britain|England|France|Spain)"
   # 策略组
   SD: &SD {type: select, include-all: true}
   URL: &URL {type: url-test, include-all: true, tolerance: 50, interval: 300, lazy: true, url: 'https://www.gstatic.com/generate_204'}
@@ -125,6 +127,8 @@ proxy-groups:
   - {name: 日本节点, <<: *SD, filter: *JP, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/flag/corner/japan.png"}
   - {name: 韩国节点, <<: *SD, filter: *KR, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/flag/corner/south_korea.png"}
   - {name: 美国节点, <<: *SD, filter: *US, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/flag/corner/usa.png"}
+  - {name: 欧洲节点, <<: *SD, filter: *EU, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/flag/corner/european_union.png"}
+  - {name: 冷门节点, <<: *SD, exclude-filter: *OT, icon: "https://raw.githubusercontent.com/s0lnce/mofish-icon/refs/heads/main/mihomo/pure/corner/other.png"}
 
 rules:
   - AND,((RULE-SET,cn!_domain),(DST-PORT,443),(NETWORK,UDP)),REJECT
