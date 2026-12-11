@@ -13,6 +13,7 @@ rule-anchor:
   OT: &OT "港|台|新加坡|(?<!吉隆)坡|狮城|日|韩|首尔|美|加拿大|德|英|法|西班牙|剩余|流量|到期|官网|重置|套餐|建议|(?<![A-Za-z])(HK|TW|SG|JP|KR|US|CA|DE|UK|FR|ES)(?![A-Za-z])|(?i:Hong|Taiwan|Singapore|Japan|Korea|States|America|Canada|Germany|Britain|England|France|Spain)"
   # 策略组
   SD: &SD {type: select, include-all: true}
+  GL: &GL {type: select, include-all: true, proxies: [香港节点, 台湾节点, 狮城节点, 日本节点, 韩国节点, 美国节点, 欧洲节点, 冷门节点, DIRECT]}
   URL: &URL {type: url-test, include-all: true, tolerance: 50, interval: 300, lazy: true, url: 'https://www.gstatic.com/generate_204'}
   # 规则集
   ip: &ip {type: http, interval: 86400, behavior: ipcidr, format: mrs}
@@ -127,7 +128,8 @@ proxy-groups:
   - {name: 韩国节点, <<: *SD, filter: *KR, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/flag/South_Korea.svg"}
   - {name: 美国节点, <<: *SD, filter: *US, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/flag/United_States.svg"}
   - {name: 欧洲节点, <<: *SD, filter: *EU, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/flag/European_Union.svg"}
-  - {name: 冷门节点, <<: *SD, exclude-filter: *OT, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Global.svg"}
+  - {name: 冷门节点, <<: *SD, exclude-filter: *OT, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Area.svg"}
+  - {name: GLOBAL, <<: *GL, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Global.svg"}
 
 rules:
   - AND,((RULE-SET,cn!_domain),(DST-PORT,443),(NETWORK,UDP)),REJECT
