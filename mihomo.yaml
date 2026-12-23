@@ -159,6 +159,8 @@ rules:
   - RULE-SET,telegram_ip,Telegram
   - RULE-SET,netflix_ip,NETFLIX
   - RULE-SET,cn_ip,DIRECT
+  - NETWORK,UDP,漏网之鱼
+  - NETWORK,UDP,REJECT-DROP
   - MATCH,漏网之鱼
 
 rule-providers:
