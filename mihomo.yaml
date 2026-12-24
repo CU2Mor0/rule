@@ -48,7 +48,6 @@ tun:
   dns-hijack: ["any:53", "tcp://any:53"]
   auto-route: true
   strict-route: true
-  auto-redirect: true
   auto-detect-interface: true
   endpoint-independent-nat: true
   gso: true
