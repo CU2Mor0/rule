@@ -130,10 +130,10 @@ proxy-groups:
   - {name: 冷门节点, <<: *SD, exclude-filter: *OT, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Area.svg"}
 
 rules:
-  - AND,((RULE-SET,cn!_domain),(DST-PORT,443),(NETWORK,UDP)),REJECT
-  - RULE-SET,my-proxy,节点选择
   - RULE-SET,my-direct,DIRECT
   - RULE-SET,my_direct_ip,DIRECT,no-resolve
+  - RULE-SET,my-proxy,节点选择
+  - AND,((RULE-SET,cn!_domain),(DST-PORT,443),(NETWORK,UDP)),REJECT
   - RULE-SET,private_ip,DIRECT,no-resolve
   - RULE-SET,private_domain,DIRECT
   - RULE-SET,ai_domain,AI
