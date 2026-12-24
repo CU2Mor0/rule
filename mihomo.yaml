@@ -31,6 +31,10 @@ profile:
   store-selected: true
   store-fake-ip: true
 
+external-controller: 0.0.0.0:9090
+secret: ""
+external-ui: ui
+
 geox-url:
   mmdb: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/country.mmdb"
 
