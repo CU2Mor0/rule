@@ -132,8 +132,8 @@ proxy-groups:
 rules:
   - RULE-SET,my-direct,DIRECT
   - RULE-SET,my_direct_ip,DIRECT,no-resolve
-  - RULE-SET,my-proxy,节点选择
   - AND,((RULE-SET,cn!_domain),(DST-PORT,443),(NETWORK,UDP)),REJECT
+  - RULE-SET,my-proxy,节点选择
   - RULE-SET,private_ip,DIRECT,no-resolve
   - RULE-SET,private_domain,DIRECT
   - RULE-SET,ai_domain,AI
