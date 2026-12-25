@@ -54,8 +54,8 @@ tun:
   auto-redirect: true
   auto-detect-interface: true
   strict-route: true
-  auto-detect-interface: false
   endpoint-independent-nat: true
+  disable-icmp-forwarding: false
   gso: true
   route-exclude-address: ["192.168.10.0/24", "fc00::/7"]
 
