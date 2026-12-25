@@ -31,12 +31,6 @@ profile:
   store-selected: true
   store-fake-ip: true
 
-external-controller: 0.0.0.0:9090
-secret: ""   
-external-ui: ui
-external-ui-name: zashboard
-external-ui-url: "https://github.com/Zephyruso/zashboard/releases/latest/download/dist-no-fonts.zip"
-
 geox-url:
   mmdb: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/country.mmdb"
 
@@ -47,17 +41,14 @@ ntp:
 tun:
   enable: true
   stack: mips
-  device: nikki
-  mtu: 1492
   dns-hijack: ["any:53", "tcp://any:53"]
-  auto-route: true
-  auto-redirect: true
-  auto-detect-interface: true
-  strict-route: true
+  auto-route: false
+  auto-redirect: false
+  auto-detect-interface: false
+  strict-route: false
   endpoint-independent-nat: true
   disable-icmp-forwarding: false
   gso: true
-  route-exclude-address: ["192.168.10.0/24", "fc00::/7"]
 
 sniffer:
   enable: true
@@ -77,7 +68,6 @@ sniffer:
 
 dns:
   enable: true
-  listen: 0.0.0.0:1053
   cache-algorithm: arc
   ipv6: true
   enhanced-mode: fake-ip
