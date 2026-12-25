@@ -47,7 +47,6 @@ tun:
   auto-detect-interface: false
   strict-route: false
   endpoint-independent-nat: true
-  disable-icmp-forwarding: false
   gso: true
 
 sniffer:
@@ -59,9 +58,9 @@ sniffer:
     HTTP:
       ports: [80, 8080-8880]
     TLS:
-      ports: [443, 8443, 1443]
+      ports: [443, 8443]
     QUIC:
-      ports: [443, 8443, 1443]
+      ports: [443, 8443]
   skip-domain:
     - "Mijia Cloud"
     - "+.push.apple.com"
