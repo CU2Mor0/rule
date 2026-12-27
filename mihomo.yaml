@@ -52,8 +52,6 @@ tun:
   auto-detect-interface: false
   endpoint-independent-nat: true
   gso: true
-  route-exclude-address-set:
-    - cn_ip
 
 sniffer:
   enable: true
