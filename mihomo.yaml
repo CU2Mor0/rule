@@ -131,14 +131,14 @@ proxy-groups:
   - {name: 冷门节点, <<: *SD, exclude-filter: *OT, icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/svg/common/Area.svg"}
 
 rules:
-  - RULE-SET,my-direct,DIRECT
+  - RULE-SET,my_direct,DIRECT
   - RULE-SET,my_direct_ip,DIRECT,no-resolve
+  - RULE-SET,my_emby,Emby
   - AND,((RULE-SET,cn!_domain),(DST-PORT,443),(NETWORK,UDP)),REJECT
-  - RULE-SET,my-proxy,节点选择
+  - RULE-SET,my_proxy,节点选择
   - RULE-SET,private_ip,DIRECT,no-resolve
   - RULE-SET,private_domain,DIRECT
   - RULE-SET,ai_domain,AI
-  - RULE-SET,my_emby,Emby
   - RULE-SET,youtube_domain,YouTube
   - RULE-SET,google_domain,Google
   - RULE-SET,github_domain,GitHub
@@ -168,9 +168,10 @@ rules:
 rule-providers:
   fakeipfilter_cn: {<<: *domain_text, url: "https://raw.githubusercontent.com/qichiyuhub/rule/refs/heads/main/rules/fakeipfilter-cn.list"}
   fakeipfilter_!cn: {<<: *domain_text, url: "https://raw.githubusercontent.com/qichiyuhub/rule/refs/heads/main/rules/fakeipfilter-!cn.list"}
-  my-proxy: {<<: *domain_text, url: "https://raw.githubusercontent.com/CU2Mor0/rule/refs/heads/main/ProxyLite.list"}
-  my-direct: {<<: *domain_text, url: "https://raw.githubusercontent.com/CU2Mor0/rule/refs/heads/main/Direct.list"}
-  my-emby: {<<: *domain_text, url: "https://raw.githubusercontent.com/CU2Mor0/rule/refs/heads/main/Emby.list"}
+  my_proxy: {<<: *domain_text, url: "https://raw.githubusercontent.com/CU2Mor0/rule/refs/heads/main/ProxyLite.list"}
+  my_direct: {<<: *domain_text, url: "https://raw.githubusercontent.com/CU2Mor0/rule/refs/heads/main/Direct.list"}
+  my_direct_ip: {<<: *ip_text, url: "https://raw.githubusercontent.com/CU2Mor0/rule/refs/heads/main/DirectIP.list"}
+  my_emby: {<<: *domain_text, url: "https://raw.githubusercontent.com/CU2Mor0/rule/refs/heads/main/Emby.list"}
   ai_domain: {<<: *domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-ai-!cn.mrs"}
   private_domain: {<<: *domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/private.mrs"}
   ai_domain: {<<: *domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-ai-!cn.mrs"}
