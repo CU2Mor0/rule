@@ -172,7 +172,6 @@ rule-providers:
   my_direct: {<<: *domain_text, url: "https://raw.githubusercontent.com/CU2Mor0/rule/refs/heads/main/Direct.list"}
   my_direct_ip: {<<: *ip_text, url: "https://raw.githubusercontent.com/CU2Mor0/rule/refs/heads/main/DirectIP.list"}
   my_emby: {<<: *domain_text, url: "https://raw.githubusercontent.com/CU2Mor0/rule/refs/heads/main/Emby.list"}
-  ai_domain: {<<: *domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-ai-!cn.mrs"}
   private_domain: {<<: *domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/private.mrs"}
   ai_domain: {<<: *domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-ai-!cn.mrs"}
   youtube_domain: {<<: *domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/youtube.mrs"}
