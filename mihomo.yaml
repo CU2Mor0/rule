@@ -99,7 +99,7 @@ dns:
     - rule-set:fakeipfilter_cn
     - rule-set:fakeipfilter_!cn
     - rule-set:private_domain
-    - rule-set:my-direct
+    - rule-set:my_direct
     - rule-set:cn_domain
     - rule-set:microsoftcn_domain
     - rule-set:applecn_domain
